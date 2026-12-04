@@ -1,0 +1,70 @@
+/* =========================================================
+   40FINGERS DDR TemplateArguments (06.00)
+   Markup from Menus/06.00-DDR-RAZOR-TemplateArguments/Template.cshtml:
+
+   ul.menu-root.{RootClass}.level-0      RootClass from the TemplateArgument
+     li.level-0                          (or menu-default from menudef.xml)
+       a.item-link / span.item-link
+       ul.level-1
+   ========================================================= */
+
+
+/* Shared */
+.menu-root {
+    --menu-bg: transparent;
+    --menu-text: inherit;
+    --menu-active: inherit;
+
+    margin: 0 0 2em;
+    padding: 0.5em 0;
+    list-style: none;
+    background: var(--menu-bg);
+}
+
+.menu-root ul {
+    margin: 0;
+    padding: 0 0 0 1.25em;
+    list-style: none;
+}
+
+.menu-root .item-link {
+    display: block;
+    padding: 0.3em 1em;
+    color: var(--menu-text);
+    text-decoration: none;
+}
+
+.menu-root a.item-link:hover {
+    text-decoration: underline;
+}
+
+.menu-root li.breadcrumb > .item-link {
+    color: var(--menu-active);
+}
+
+.menu-root li.selected > .item-link {
+    font-weight: bold;
+}
+
+
+/* Default (menudef.xml) */
+.menu-root.menu-default {
+    --menu-active: #c00;
+    border: 1px dashed #999;
+}
+
+
+/* light-bg */
+.menu-root.light-bg {
+    --menu-bg: #f2f2f2;
+    --menu-text: #222;
+    --menu-active: #0066cc;
+}
+
+
+/* dark-bg */
+.menu-root.dark-bg {
+    --menu-bg: #222;
+    --menu-text: #eee;
+    --menu-active: #ffcc00;
+}

@@ -1,0 +1,84 @@
+@using DotNetNuke.Web.DDRMenu;
+
+@using System.Dynamic;
+
+@inherits DotNetNuke.Web.Razor.DotNetNukeWebPage<dynamic>
+
+@*
+	TemplateArguments demo.
+	The skin passes a class for the root ul:
+
+	<dnn:MENU MenuStyle="[SKIN]Menus/06.00-DDR-RAZOR-TemplateArguments" runat="server">
+		<TemplateArguments>
+			<ddr:TemplateArgument Name="RootClass" Value="dark-bg" />
+		</TemplateArguments>
+	</dnn:MENU>
+
+	Without a TemplateArgument, the default from menudef.xml is used (menu-default).
+	In Razor every argument is a property of the Model: Model.RootClass
+*@
+
+@{
+
+var root = Model.Source.root;
+
+// Read the argument; fall back to no class if it is missing altogether
+string rootClass = "";
+try { rootClass = (string)Model.RootClass ?? ""; } catch { }
+
+}
+
+@helper RenderNodes(IList<MenuNode> nodes, int level, string rootClass) {
+
+	if (nodes.Count > 0) {
+
+		// The root ul gets "menu-root" + the class passed in through the TemplateArgument
+		var ulClass = new HtmlString(" class=\"" + ((level == 0) ? ("menu-root " + rootClass + " ") : "") + "level-" + level + "\"");
+
+		<ul @ulClass>
+
+			@foreach (var node in nodes) {
+
+				var cssClasses = new List<string>();
+
+				if (node.First) { cssClasses.Add("first"); }
+
+				if (node.Last) { cssClasses.Add("last"); }
+
+				if (node.Selected) { cssClasses.Add("selected"); }
+
+				if (node.Breadcrumb) { cssClasses.Add("breadcrumb"); }
+
+				if (node.Breadcrumb && !node.Selected) { cssClasses.Add("parent-selected"); }
+
+				cssClasses.Add("level-" + level);
+
+				if (node.Children.Count > 0) { cssClasses.Add("has-children"); } else { cssClasses.Add("no-children"); }
+
+				var classString = new HtmlString(" class=\"" + String.Join(" ", cssClasses.ToArray()) + "\"");
+
+				<li @classString>
+
+					@if (node.Enabled) {
+
+						<a class="item-link" href="@node.Url" target="@node.Target">@node.Text</a>
+
+					} else {
+
+						<span class="item-link">@node.Text</span>
+
+					}
+
+					@RenderNodes(node.Children, level + 1, rootClass)
+
+				</li>
+
+			}
+
+		</ul>
+
+	}
+
+}
+
+@RenderNodes(root.Children, 0, rootClass)

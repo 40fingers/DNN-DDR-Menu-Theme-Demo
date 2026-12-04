@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<manifest>
+  <template>Template.cshtml</template>
+  <!-- Default values, used when the skin does not pass a TemplateArgument with the same name -->
+  <defaultTemplateArguments>
+    <templateArgument name="RootClass" value="menu-default" />
+  </defaultTemplateArguments>
+</manifest>
